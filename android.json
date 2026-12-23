@@ -1,11 +1,11 @@
 {
- "version": "0.4.8",
+ "version": "0.4.9",
  "shell": "07a928d198b3f189",
  "apk": "https://raw.githubusercontent.com/Youssef1752011/assirat-game/main/android/assirat.apk",
  "patch": {
-  "name": "patch-c4a6a3f615571c4e",
-  "size": 25006040,
-  "sha256": "c4a6a3f615571c4e1aeff27145289d3e0b1ac3ce80c9b47568a83ba81d652d45"
+  "name": "patch-eb2baf2eef204cf4",
+  "size": 41863960,
+  "sha256": "eb2baf2eef204cf47f6600677e37e6af6cb81662b60298ed4a7ba36924b3f2b7"
  },
  "base_version": "0.4.7",
  "base": [
