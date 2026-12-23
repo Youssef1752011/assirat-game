@@ -1,6 +1,6 @@
 # Assirat downloads
 
-This repository holds only the download files for the game Assirat. 
+Assirat (الصراط) is a da'wah project you can drive through: short lessons with their sources, adhkar, and a road out of the city. Read the lessons at https://airhold.vercel.app. This repository holds the download files.
 
 ## Android
 
