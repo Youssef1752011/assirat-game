@@ -1,0 +1,44 @@
+#!/bin/bash
+# assirat: starts the newest installed version. The running game fetches small updates itself (game/core/updater.gd).
+# `assirat update` brings the whole newest version: for when the small way is not possible. Nothing needs a password: updates live in
+# ~/.local/share/assirat-app and are used the next time the game starts. ASSIRAT_NO_UPDATE=1 turns updates off.
+BASE="${ASSIRAT_BASE:-https://raw.githubusercontent.com/Youssef1752011/assirat-game/main}"
+MINE="${XDG_DATA_HOME:-$HOME/.local/share}/assirat-app"
+newer() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1)" = "$1" ]; }
+pick() {
+	DIR="${ASSIRAT_DIR:-/opt/assirat}"; V="$(cat "$DIR/VERSION" 2>/dev/null || echo 0)"
+	for d in "$MINE"/v-*/; do
+		n="$(cat "$d/opt/assirat/VERSION" 2>/dev/null)" || continue
+		if newer "$n" "$V"; then DIR="${d}opt/assirat"; V="$n"; fi
+	done
+}
+update() {
+	mkdir -p "$MINE" && exec 9>"$MINE/lock" && flock -n 9 || return 1
+	rm -rf "$MINE"/tmp.*      # left behind when an older version was stopped in the middle
+	get() { curl -fsSL --proto '=https,http' --connect-timeout 10 --speed-limit 500 --speed-time 30 "$@"; }
+	N="$(get "$BASE/VERSION" | head -1)"
+	[[ "$N" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "could not reach the update server"; return 1; }
+	newer "$N" "$V" || { echo "Assirat $V is up to date"; return 0; }
+	T="$MINE/get-$N"; for d in "$MINE"/get-*; do [ "$d" = "$T" ] || rm -rf "$d"; done; mkdir -p "$T"
+	echo "Downloading Assirat $N"
+	get -o "$T/sums" "$BASE/SHA256SUMS" && get -o "$T/parts" "$BASE/PARTS" || { echo "download failed"; return 1; }
+	# A part that came whole is kept, and a broken one goes on where it stopped, also next time.
+	while read -r P; do
+		F="$T/$(echo "$P" | tr / _)"; [ -e "$F.ok" ] && continue
+		for k in 1 2 3 4 5 6; do
+			get -C - -o "$F" "$BASE/$P" </dev/null && break
+			[ $k = 6 ] && { echo "the download stopped, it goes on next time"; return 1; }; sleep $k
+		done
+		touch "$F.ok"; done < "$T/parts"
+	while read -r P; do cat "$T/$(echo "$P" | tr / _)" || return 1; done < "$T/parts" > "$T/assirat.deb"
+	(cd "$T" && grep -E '[ *]assirat\.deb$' sums | sha256sum -c --status -) || { echo "the download is damaged, keeping $V"; rm -rf "$T"; return 1; }
+	rm -rf "$T/new"; dpkg-deb -x "$T/assirat.deb" "$T/new" && [ "$(cat "$T/new/opt/assirat/VERSION")" = "$N" ] || { echo "bad package, keeping $V"; rm -rf "$T"; return 1; }
+	rm -rf "$MINE/v-$N"; mv "$T/new" "$MINE/v-$N"; rm -rf "$T"
+	for d in "$MINE"/v-*; do [ "$d" = "$MINE/v-$N" ] || [ "$d/opt/assirat" = "$DIR" ] || rm -rf "$d"; done
+	echo "Assirat $N is ready for the next start"
+}
+pick
+if [ "${1:-}" = update ]; then update; exit; fi
+"$DIR/assirat.x86_64" "$@" && exit
+# It ended badly. Perhaps the newest version is better.
+[ -n "${ASSIRAT_NO_UPDATE:-}" ] || update >/dev/null 2>&1

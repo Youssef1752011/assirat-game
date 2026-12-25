@@ -1,0 +1,24 @@
+{
+ "version": "0.5.11",
+ "size": 371237704,
+ "sha256": "ac039c6b7a8f1eab717a0c0cf645ddf43eaafe5ee02bbf2f9e878ad1b07e0d6b",
+ "engine": "bb4d6dad39cbcfba1e1e033d29cdbec2fb679619b7d6eceb9687935f8b7839b3",
+ "full": 263136688,
+ "plan": {
+  "name": "plan-964dbc909bc32839",
+  "size": 110087,
+  "sha256": "964dbc909bc3283996b90ffb36eb342d757d303bb331aa75e3d410928e175a3c"
+ },
+ "launcher": {
+  "name": "launcher-8ca952c164a41540",
+  "size": 2805,
+  "sha256": "8ca952c164a41540d9f68f4389874bdcd70cbf20199baec9dcf794cdec83b48d"
+ },
+ "steps": [
+  {
+   "name": "step-37eed057e320121f",
+   "size": 74959,
+   "sha256": "37eed057e320121fda9c4a218219df7c92ab270acf44fd4edc55443c1d315af0"
+  }
+ ]
+}
