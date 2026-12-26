@@ -1,13 +1,9 @@
 {
- "version": "0.11.0",
+ "version": "0.12.0",
  "shell": "07a928d198b3f189",
  "apk": "https://raw.githubusercontent.com/Youssef1752011/assirat-game/main/android/assirat.apk",
- "patch": {
-  "name": "patch-6f2f7e3628ae3a85",
-  "size": 97590092,
-  "sha256": "6f2f7e3628ae3a855c04f7c1de125228dc11dde30979ad931dc65bb6680d55ce"
- },
- "base_version": "0.5.11",
+ "patch": null,
+ "base_version": "0.12.0",
  "base": [
   {
    "name": "base0-de9a47ffb4582bf2",
@@ -93,6 +89,51 @@
    "name": "base16-a7ccc7710837fa15",
    "size": 9721244,
    "sha256": "a7ccc7710837fa15075c4b3b66a88187e3793c032e5fe1ca04757dfe0966f9b1"
+  },
+  {
+   "name": "base17-bb569f4b5678e0bf",
+   "size": 14458052,
+   "sha256": "bb569f4b5678e0bf88b43d50c7a78e55b321fc129c11a317ba41345250938ee4"
+  },
+  {
+   "name": "base18-0e5efa64fa4921ec",
+   "size": 13437564,
+   "sha256": "0e5efa64fa4921ecfecb8c41b12db2000ea541852235181d8453e087f62c46a7"
+  },
+  {
+   "name": "base19-5c56b1a2c60fde18",
+   "size": 14887404,
+   "sha256": "5c56b1a2c60fde18d3ef641b1b3afd9aa714bdc5e1ef8bee994f8a891d58b1fc"
+  },
+  {
+   "name": "base20-894c4901a7418d34",
+   "size": 14928132,
+   "sha256": "894c4901a7418d34bcfb69d65da43560961bed6e8e10041df38a3a3cb895a719"
+  },
+  {
+   "name": "base21-94517a129d814388",
+   "size": 14613776,
+   "sha256": "94517a129d814388e689670ad6ed2f8f21ca90b738ade188c3997e513f8a8b4d"
+  },
+  {
+   "name": "base22-22aa90d1c4e84eb0",
+   "size": 14335048,
+   "sha256": "22aa90d1c4e84eb055a2c7898f3614b11f0e43fe7053a13b28b44771d5c0b761"
+  },
+  {
+   "name": "base23-8f3616b4cc60dbf6",
+   "size": 12326300,
+   "sha256": "8f3616b4cc60dbf6247e846646d542bf0e69ba112fa1c4ccb27fb000677fa7e9"
+  },
+  {
+   "name": "base24-0646d9d7357e18c8",
+   "size": 14765292,
+   "sha256": "0646d9d7357e18c807188930e12c2f0eacee9409cf9dcfbf547ff59615da9f52"
+  },
+  {
+   "name": "base25-36bb7f8520a24e7d",
+   "size": 6809140,
+   "sha256": "36bb7f8520a24e7d67560ff5a83559d81940b3746110abc27a0505210fab9975"
   }
  ]
 }
