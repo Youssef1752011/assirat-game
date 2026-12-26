@@ -1,13 +1,13 @@
 {
- "version": "0.9.2",
- "size": 402375192,
- "sha256": "f0426d69a07a581b3aada8ee1f1d77e269100ad64acc6492f383bf6e39d8dcc5",
+ "version": "0.10.0",
+ "size": 423856232,
+ "sha256": "97e2d9953568bd7817f0b24c1fed76823940977b86749c382d3b146e9e48e967",
  "engine": "bb4d6dad39cbcfba1e1e033d29cdbec2fb679619b7d6eceb9687935f8b7839b3",
- "full": 286851036,
+ "full": 307216448,
  "plan": {
-  "name": "plan-dca7c5c3cb1f57d1",
-  "size": 107756,
-  "sha256": "dca7c5c3cb1f57d1b217e48d0a77f995b0258e8ada9379ce5b2bfbe4a38a8261"
+  "name": "plan-51fd89ea73b52fa0",
+  "size": 109197,
+  "sha256": "51fd89ea73b52fa0a9645cfcc1959b86f0cc1a34113eac1a15cd9d98828f626f"
  },
  "launcher": {
   "name": "launcher-8ca952c164a41540",
@@ -16,9 +16,9 @@
  },
  "steps": [
   {
-   "name": "step-b6b2f48d612b4a9c",
+   "name": "step-cfa80c96e133c385",
    "size": 14699677,
-   "sha256": "b6b2f48d612b4a9cd1427fc5b9876b1aca7918211f982001ed7bf47053c250b7"
+   "sha256": "cfa80c96e133c385920fa7b6cf95956d3ab7b5023231feb6ccc05d0e55db19a0"
   },
   {
    "name": "step-6d6e420842a3a827",
@@ -26,14 +26,24 @@
    "sha256": "6d6e420842a3a8277bb3668a2836c75aadb938211eb81e7f3fe5d364b5cecfb1"
   },
   {
-   "name": "step-f48e8aabe9589049",
-   "size": 12731635,
-   "sha256": "f48e8aabe9589049072c483b01d52bb4a0582cf3b8aa1792c36e4fce8998edb5"
+   "name": "step-25f7973edacc564f",
+   "size": 13461203,
+   "sha256": "25f7973edacc564fe5aeb2f3e7404441525c293f88c1c5535c662d4982d35d22"
   },
   {
-   "name": "step-693e81047fa01460",
-   "size": 13602293,
-   "sha256": "693e81047fa01460381e458b2f908bd24a030f074d43ad85a79c4329807922f4"
+   "name": "step-e4f29a1de9355ec4",
+   "size": 13818548,
+   "sha256": "e4f29a1de9355ec4cfd893f14f555b52b8a6d7e2b71dd012b5ef9191d820e136"
+  },
+  {
+   "name": "step-269201987ed0539e",
+   "size": 11863402,
+   "sha256": "269201987ed0539efe6075ab1bc43ff187479dc5be200df098e7dedf5cf425a4"
+  },
+  {
+   "name": "step-2e87eb5a51a2e6a2",
+   "size": 7160341,
+   "sha256": "2e87eb5a51a2e6a21b2808fcd2461891e387bb5c730938ef0e62c3397eb6af62"
   }
  ]
 }
